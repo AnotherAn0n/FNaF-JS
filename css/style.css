@@ -52,6 +52,7 @@ button {
   width: 100%;
   height: 100%;
   position: absolute;
+  top: 0;
   background-color: rgba(0, 0, 0, 0.5);
 }
 
@@ -326,6 +327,16 @@ button {
   width: 400px;
   height: 80px;
   translate: -50%;
+}
+
+.memory {
+  top: 100vh;
+  opacity: 0;
+}
+.memory * {
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
 @keyframes fall {

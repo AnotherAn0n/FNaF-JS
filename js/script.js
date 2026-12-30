@@ -86,7 +86,7 @@ class RoomClass {
 	gman() {
 		const gmanBox = document.getElementById("gman-box");
 		gmanBox.innerHTML =
-			'<video class="gman-void pos-a video" src="./videos/gman-void.mp4" autoplay muted></video>';
+			'<video class="gman-void pos-a video" src="./videos/gman-void.mp4" nofullscreen autoplay muted></video>';
 		const gman = Map.enemies[0];
 		gman.current_cam = "timeout";
 		Map.moveEnemy("center", "timeout", gman);
@@ -429,6 +429,50 @@ class GameClass {
 			gmanBtn.classList.remove("active");
 		}
 	}
+	load() {
+		//load all images and videos into memory so that they appear immiediately
+		//when needed
+		const memory = document.getElementById("memory");
+		// enemies on cams and their game over screens
+		Map.enemies.forEach((enemy) => {
+			switch (enemy.id) {
+				case "metrocop":
+					memory.innerHTML += `<img src='./img/game-over/metrocop_a.jpg'>`;
+					memory.innerHTML += `<img src='./img/game-over/metrocop_b.jpg'>`;
+					break;
+				default:
+					memory.innerHTML += `<img src='./img/game-over/${enemy.id}.jpg'>`;
+					break;
+			}
+			Object.keys(enemy.map).forEach((room) => {
+				if (room != "void" && room != "timeout") {
+					for (let i = 1; i <= enemy.map[room].positions; i++) {
+						memory.innerHTML += `<img src='./img/${enemy.id}/${room}_${i}.png'>`;
+					}
+				}
+			});
+		});
+		//cams
+		Object.keys(Map.rooms).forEach((room) => {
+			if (room != "void" && room != "timeout") {
+				memory.innerHTML += `<img src='./img/cameras/${room}.jpg'>`;
+			}
+		});
+		//the rest
+		memory.innerHTML += `<img src='./img/pc.jpg'>`;
+		memory.innerHTML += `<img src='./img/door.jpg'>`;
+		memory.innerHTML += `<img src='./img/map.png'>`;
+		memory.innerHTML += `<img src='./img/store_a_door.png'>`;
+		memory.innerHTML += `<img src='./img/store_b_door.png'>`;
+		memory.innerHTML += `<img src='./img/shield.png'>`;
+
+		//videos
+		memory.innerHTML += `<video src="./videos/static.mp4" nofullscreen muted></video>`;
+		memory.innerHTML += `<video src="./videos/door_to_pc.mp4" nofullscreen muted></video>`;
+		memory.innerHTML += `<video src="./videos/pc_to_door.mp4" nofullscreen muted></video>`;
+		memory.innerHTML += `<video src="./videos/static.mp4" nofullscreen muted></video>`;
+		memory.outerHTML = "";
+	}
 }
 
 function start(e) {
@@ -482,3 +526,4 @@ storeBBtn.addEventListener("click", () => {
 });
 
 gmanBtn.addEventListener("click", Room.gman);
+Game.load();
