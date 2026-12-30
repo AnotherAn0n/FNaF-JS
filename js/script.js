@@ -35,7 +35,7 @@ class RoomClass {
 		lookBtn.classList.toggle("pc");
 		if (!this.isLookingAtPc) {
 			background.innerHTML =
-				'<video class="look-transition" src="./videos/door_to_pc.mp4" autoplay muted></video>';
+				'<video class="look-transition video pos-a" src="./videos/door_to_pc.mp4" autoplay muted nofullscreen></video>';
 			setTimeout(() => {
 				background.style.backgroundImage = "url('./img/pc.jpg')";
 			}, 900);
@@ -45,7 +45,7 @@ class RoomClass {
 			}, 1000);
 		} else {
 			background.innerHTML =
-				'<video class="look-transition" src="./videos/pc_to_door.mp4" autoplay muted></video>';
+				'<video class="look-transition video pos-a" src="./videos/pc_to_door.mp4" autoplay muted nofullscreen></video>';
 			setTimeout(() => {
 				background.style.backgroundImage = "url('./img/door.jpg')";
 			}, 900);
@@ -86,7 +86,7 @@ class RoomClass {
 	gman() {
 		const gmanBox = document.getElementById("gman-box");
 		gmanBox.innerHTML =
-			'<video class="gman-void" src="./videos/gman-void.mp4" autoplay muted></video>';
+			'<video class="gman-void pos-a video" src="./videos/gman-void.mp4" autoplay muted></video>';
 		const gman = Map.enemies[0];
 		gman.current_cam = "timeout";
 		Map.moveEnemy("center", "timeout", gman);
@@ -342,7 +342,7 @@ class MapClass {
 			const isInRoom = id in room;
 			if (isInRoom) {
 				const pos = room[id];
-				const el = `<div class="screen__enemy" style="background-image: url('./img/${enemy.id}/${name}_${pos}.png');"></div>`;
+				const el = `<div class="screen__enemy pos-a full-cover image" style="background-image: url('./img/${enemy.id}/${name}_${pos}.png');"></div>`;
 				enemyBox.innerHTML += el;
 			} else {
 				return;
@@ -383,7 +383,7 @@ class MapClass {
 				storeBBtn.classList.add("active");
 		}
 		if (isClosed) {
-			const el = `<div class="screen__enemy" style="background-image: url('./img/${name}_door.png');"></div>`;
+			const el = `<div class="screen__enemy pos-a full-cover image" style="background-image: url('./img/${name}_door.png');"></div>`;
 			enemyBox.innerHTML += el;
 		}
 	}

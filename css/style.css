@@ -22,16 +22,66 @@ button {
   border-radius: 8px;
 }
 
-.victory {
+.pos-a {
   position: absolute;
   top: 0;
+  left: 0;
+}
+
+.full-cover {
   width: 100%;
   height: 100%;
+}
+
+.full-screen {
+  width: 100vw;
+  height: 100vh;
+}
+
+.center-content {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.center-self {
+  translate: -50% -50%;
+}
+
+.shadow {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hide-if-inactive {
+  display: none;
+}
+.hide-if-inactive.active {
+  display: block;
+}
+
+.image {
+  background-size: cover;
+}
+
+.video {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.ui-element {
+  color: #fff;
+  background-color: rgba(51, 51, 51, 0.7);
+  border: 2px solid #aaa;
+  border-radius: 8px;
+}
+
+.victory {
   background-color: #000;
   z-index: 1000;
   display: none;
-  align-items: center;
-  justify-content: center;
 }
 .victory.active {
   display: flex;
@@ -40,65 +90,41 @@ button {
   position: relative;
   font-size: 60px;
   color: #fff;
-  animation: game-over 1s linear forwards;
+  animation: fall 1s linear forwards;
 }
 
 .game-over {
   position: relative;
-  width: 100%;
-  height: 100%;
   background-color: #000;
-  display: none;
   z-index: 1000;
   filter: grayscale(0.7);
-  display: none;
+  flex-direction: column;
 }
 .game-over.active {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
 }
 .game-over__shadow {
-  width: 100%;
-  height: 100%;
-  position: absolute;
   background-color: rgba(0, 0, 0, 0.7);
 }
-.game-over__title {
-  position: relative;
-  font-size: 30px;
-  color: #fff;
-  z-index: 1000;
-  animation: game-over 1s linear forwards;
-  margin-bottom: 30px;
-}
-.game-over__tips {
+.game-over__title, .game-over__tips {
   position: relative;
   font-size: 30px;
   color: #fff;
   width: 400px;
   z-index: 1000;
   opacity: 0;
-  animation: game-over 1s 1s linear forwards;
+  animation: fall 1s linear forwards;
+}
+.game-over__title {
+  margin-bottom: 30px;
+}
+.game-over__tips {
+  animation-delay: 1s;
 }
 
 .menu {
-  width: 100vw;
-  height: 100vh;
   color: #fff;
-  display: none;
   overflow: hidden;
-}
-.menu.active {
-  display: block;
-}
-.menu__shadow {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
 }
 .menu__box {
   position: absolute;
@@ -106,7 +132,6 @@ button {
   left: 40vw;
   padding: 50px;
   z-index: 100;
-  translate: -50% -50%;
 }
 .menu__title {
   font-size: 60px;
@@ -122,31 +147,15 @@ button {
   margin-left: 10px;
 }
 .menu__bg {
-  position: absolute;
-  width: 100%;
-  height: 100%;
   background-image: url("../img/menu.jpg");
-  background-size: cover;
 }
 
 .game {
-  width: 100vw;
-  height: 100vh;
   perspective: 100vh;
-  display: none;
-}
-.game.active {
-  display: block;
 }
 
 .background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   background-image: url("../img/pc.jpg");
-  background-size: cover;
 }
 
 .foreground {
@@ -167,21 +176,9 @@ button {
   right: 0;
 }
 
-.look-transition {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  min-height: 100vh;
-}
-
 .screen {
-  position: absolute;
   left: -60px;
   top: -60px;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
   background-image: url("./../img/cameras/store_a.jpg");
   background-color: #333;
   z-index: 100;
@@ -197,25 +194,9 @@ button {
 .screen.active {
   transform: rotateX(0deg);
 }
-.screen__static {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  display: none;
-}
-.screen__static.active {
-  display: block;
-}
 .screen__door-btn {
-  position: absolute;
   width: 100px;
   height: 100px;
-  display: none;
-  translate: -50% -50%;
-}
-.screen__door-btn.active {
-  display: block;
 }
 .screen__door-btn--a {
   top: 55vh;
@@ -226,38 +207,19 @@ button {
   left: 41.5vw;
 }
 .screen__cam-title {
-  position: absolute;
-  top: 0;
-  left: 0;
   margin: 50px;
   padding: 10px;
-  color: #fff;
-  background-color: rgba(51, 51, 51, 0.7);
-  border: 2px solid #aaa;
-  border-radius: 8px;
 }
 .screen__enemy-box, .screen__enemy {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
-  background-size: cover;
 }
 .screen__flash-btn {
-  position: absolute;
   top: 100px;
   left: 50px;
   padding: 10px;
   color: #fff;
-  display: none;
-}
-.screen__flash-btn.active {
-  display: block;
 }
 .screen__flash-effect {
-  position: absolute;
   top: 50%;
   left: 50%;
   width: 800px;
@@ -265,31 +227,18 @@ button {
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.3);
   box-shadow: 0 0 400px rgba(255, 255, 255, 0.3);
-  translate: -50% -50%;
-  display: none;
-}
-.screen__flash-effect.active {
-  display: block;
 }
 .screen__map {
-  position: absolute;
+  top: auto;
   bottom: 0;
-  left: 0;
   width: 60vh;
   height: 40vh;
   background-image: url("../img/map.png");
-  background-size: cover;
   z-index: 10;
 }
 .screen__map__btn {
-  position: absolute;
   width: 35px;
   height: 30px;
-  color: #fff;
-  background-color: #333333;
-  border: 2px solid #aaa;
-  border-radius: 8px;
-  translate: -50% -50%;
 }
 .screen__map__btn#cam-store_a {
   top: 40%;
@@ -317,12 +266,7 @@ button {
 }
 
 .ui {
-  position: absolute;
   pointer-events: none;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
   z-index: 105;
 }
 .ui * {
@@ -331,16 +275,11 @@ button {
 
 .battery-display,
 .timer-display {
-  position: absolute;
   width: 120px;
   top: 20px;
   left: 60%;
   translate: -50%;
   font-size: 30px;
-  color: #fff;
-  background-color: #333333;
-  border: 2px solid #aaa;
-  border-radius: 8px;
   text-align: center;
 }
 
@@ -349,18 +288,10 @@ button {
 }
 
 .gman-btn {
-  position: absolute;
   top: 45vh;
   left: 54vw;
   width: 100px;
   height: 100px;
-  background-color: rgba(0, 0, 0, 0.6);
-  border: 2px solid #aaa;
-  border-radius: 8px;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  translate: -50% -50%;
 }
 .gman-btn.active {
   display: flex;
@@ -375,20 +306,11 @@ button {
 }
 
 .gman-box {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  width: 100%;
   z-index: 1000;
   pointer-events: none;
 }
 
 .gman-void {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  min-height: 100vh;
   z-index: 99999;
 }
 
@@ -406,7 +328,7 @@ button {
   translate: -50%;
 }
 
-@keyframes game-over {
+@keyframes fall {
   from {
     bottom: 100px;
     opacity: 0;
