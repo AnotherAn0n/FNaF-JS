@@ -192,7 +192,7 @@ class MapClass {
 		});
 	}
 	backUp(enemy) {
-		if (enemy.current_cam != "timeout") {
+		if (enemy.current_cam != "timeout" && enemy.current_cam != "void") {
 			const coinflips = Utils.randInt(4);
 			if (coinflips == 0) {
 				if (enemy.current_pos > 1) {
@@ -211,9 +211,9 @@ class MapClass {
 	}
 	flash() {
 		flashEff.classList.add("active");
-	}
-	removeFlash() {
-		flashEff.classList.remove("active");
+		setTimeout(() => {
+			flashEff.classList.remove("active");
+		}, 100);
 	}
 	resetEnemy(enemy) {
 		this.moveEnemy(enemy.current_cam, "timeout", enemy);
@@ -351,15 +351,9 @@ class MapClass {
 	}
 	initiateFlashBtn() {
 		flashBtn.classList.add("active");
-		flashBtn.addEventListener("click", () => {
-			this.backUp(this.enemies[1]);
-		});
 	}
 	removeFlashBtn() {
 		flashBtn.classList.remove("active");
-		flashBtn.removeEventListener("click", () => {
-			this.backUp(this.enemies[1]);
-		});
 	}
 	static(camName) {
 		if (camName == this.cam) {
@@ -514,8 +508,11 @@ screenBtn.addEventListener("pointerenter", () => {
 lookBtn.addEventListener("pointerenter", () => {
 	Room.look();
 });
-flashBtn.addEventListener("pointerdown", Map.flash);
-flashBtn.addEventListener("pointerup", Map.removeFlash);
+flashBtn.addEventListener("click", () => {
+	Map.backUp(Map.enemies[1]);
+	Map.flash();
+});
+// flashBtn.addEventListener("pointerup", Map.removeFlash);
 storeABtn.addEventListener("click", () => {
 	Map.doorA ^= 1;
 	Map.showRoom(Map.cam);
