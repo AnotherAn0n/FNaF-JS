@@ -470,8 +470,8 @@ screenBtn.addEventListener("pointerenter", () => {
 lookBtn.addEventListener("pointerenter", () => {
 	Room.look();
 });
-flashBtn.addEventListener("mousedown", Map.flash);
-flashBtn.addEventListener("mouseup", Map.removeFlash);
+flashBtn.addEventListener("pointerdown", Map.flash);
+flashBtn.addEventListener("pointerup", Map.removeFlash);
 storeABtn.addEventListener("click", () => {
 	Map.doorA ^= 1;
 	Map.showRoom(Map.cam);

@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow: hidden;
+}
+
 body {
   font-family: monospace;
   font-size: 16px;
@@ -81,10 +85,11 @@ button {
 }
 
 .menu {
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   color: #fff;
   display: none;
+  overflow: hidden;
 }
 .menu.active {
   display: block;
@@ -97,13 +102,11 @@ button {
 }
 .menu__box {
   position: absolute;
-  top: 50%;
-  left: 200px;
-  width: 900px;
-  height: 700px;
+  top: 45vh;
+  left: 40vw;
   padding: 50px;
   z-index: 100;
-  translate: 0 -50%;
+  translate: -50% -50%;
 }
 .menu__title {
   font-size: 60px;
@@ -127,8 +130,8 @@ button {
 }
 
 .game {
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   perspective: 100vh;
   display: none;
 }
@@ -209,17 +212,18 @@ button {
   width: 100px;
   height: 100px;
   display: none;
+  translate: -50% -50%;
 }
 .screen__door-btn.active {
   display: block;
 }
 .screen__door-btn--a {
-  top: 485px;
-  left: 1205px;
+  top: 55vh;
+  left: 65.5vw;
 }
 .screen__door-btn--b {
-  top: 450px;
-  left: 748.8px;
+  top: 50vh;
+  left: 41.5vw;
 }
 .screen__cam-title {
   position: absolute;
@@ -271,8 +275,8 @@ button {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 500px;
-  height: 400px;
+  width: 60vh;
+  height: 40vh;
   background-image: url("../img/map.png");
   background-size: cover;
   z-index: 10;
@@ -285,30 +289,31 @@ button {
   background-color: #333333;
   border: 2px solid #aaa;
   border-radius: 8px;
+  translate: -50% -50%;
 }
 .screen__map__btn#cam-store_a {
-  top: 140px;
-  left: 230px;
+  top: 40%;
+  left: 40%;
 }
 .screen__map__btn#cam-store_b {
-  top: 210px;
-  left: 220px;
+  top: 54%;
+  left: 43%;
 }
 .screen__map__btn#cam-wing_a {
-  top: 100px;
-  left: 320px;
+  top: 29%;
+  left: 57%;
 }
 .screen__map__btn#cam-wing_b {
-  top: 250px;
-  left: 310px;
+  top: 65%;
+  left: 58%;
 }
 .screen__map__btn#cam-back_alley {
-  top: 165px;
-  left: 170px;
+  top: 48%;
+  left: 32%;
 }
 .screen__map__btn#cam-center {
-  top: 170px;
-  left: 380px;
+  top: 45%;
+  left: 66.5%;
 }
 
 .ui {
@@ -345,17 +350,17 @@ button {
 
 .gman-btn {
   position: absolute;
-  top: 400px;
-  left: 1000px;
+  top: 45vh;
+  left: 54vw;
   width: 100px;
   height: 100px;
   background-color: rgba(0, 0, 0, 0.6);
   border: 2px solid #aaa;
   border-radius: 8px;
-  display: flex;
+  display: none;
   justify-content: center;
   align-items: center;
-  display: none;
+  translate: -50% -50%;
 }
 .gman-btn.active {
   display: flex;
