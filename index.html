@@ -32,8 +32,11 @@
         <div class="background pos-a full-cover image" id="bg">
         </div>
         <div class="foreground" id="foreground">
-            <button class="look-btn pc" id="look-btn"></button>
+            <button class="look-btn pc hide-if-inactive active" id="look-btn"></button>
             <div class="gman-btn pos-a ui-element hide-if-inactive center-self center-content" id="gman-btn"></div>
+            <div class="minigame-btn-hitbox hide-if-inactive active" id="minigame-btn">
+                <div class="minigame-btn ui-element pos-a"></div>
+            </div>
         </div>
         <div class="gman-box pos-a full-cover" id="gman-box"></div>
 
@@ -63,8 +66,30 @@
         <div class="ui pos-a full-cover">
             <p class="battery-display pos-a ui-element" id="battery-display">100%</p>
             <p class="timer-display pos-a ui-element" id="timer-display">12p.m.</p>
-            <div class="screen-btn-hitbox" id="screen-btn">
+            <div class="screen-btn-hitbox hide-if-inactive active" id="screen-btn">
                 <button class="screen-btn"></button>
+            </div>
+        </div>
+        <div class="minigame-screen pos-a full-screen center-content" id="minigame-screen">
+            <div class="minigame-app  ui-element">
+                <div class="minigame center-content" id="minigame"></div>
+                <div class="minigame-desc center-content">
+                    <p>
+                        Add or subtract.
+                        <br>
+                        If negative -> remove '-'.
+                        <br>
+                        If above 9 -> subtract 10
+                        <br>
+                        (take only the first digit from the right)
+                        <br>
+                        2 + 2 = 4
+                        <br>
+                        4 - 7 = 3
+                        <br>
+                        7 + 8 = 5
+                    </p>
+                </div>
             </div>
         </div>
         <script src="./js/script.js"></script>

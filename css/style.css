@@ -339,6 +339,82 @@ button {
   left: 0;
 }
 
+.minigame-btn {
+  margin-top: 20px;
+  margin-left: 20px;
+  width: 400px;
+  height: 60px;
+  pointer-events: none;
+}
+.minigame-btn-hitbox {
+  z-index: 10;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 80px;
+}
+
+.minigame-screen {
+  top: -100vh;
+  display: flex;
+  background: #525252;
+  background: linear-gradient(45deg, rgb(82, 82, 82) 0%, rgb(179, 179, 179) 100%, rgb(255, 255, 255) 50%);
+  transition: top 0.3s;
+}
+.minigame-screen.active {
+  top: 0;
+}
+
+.minigame-app {
+  display: flex;
+}
+
+.minigame {
+  margin: 10px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.minigame__row {
+  display: flex;
+  border-bottom: 2px solid white;
+}
+.minigame__row:last-of-type {
+  border-bottom: none;
+}
+.minigame__digit {
+  padding: 10px;
+  cursor: pointer;
+}
+.minigame__digit:nth-child(odd) {
+  background-color: #222;
+}
+.minigame__digit--correct, .minigame__digit--correct:nth-child(odd) {
+  background-color: rgb(0, 147, 0);
+}
+.minigame__digit--false, .minigame__digit--false:nth-child(odd) {
+  background-color: rgb(168, 30, 6);
+}
+.minigame__question {
+  padding: 10px 20px;
+  background-color: #222;
+  border-left: 2px solid #fff;
+}
+.minigame__question:has(.minigame__digit--correct) {
+  background-color: rgb(0, 147, 0);
+}
+.minigame__question:has(.minigame__digit--false) {
+  background-color: rgb(168, 30, 6);
+}
+.minigame-desc {
+  display: flex;
+  padding: 20px;
+  max-width: 300px;
+}
+
 @keyframes fall {
   from {
     bottom: 100px;
@@ -396,5 +472,29 @@ button {
   .screen__door-btn--b {
     top: 50vh;
     left: 41.5vw;
+  }
+  .minigame-btn {
+    width: 150px;
+    height: 40px;
+    margin-top: 20px;
+    margin-left: 20px;
+  }
+  .minigame-btn-hitbox {
+    width: 170px;
+    height: 60px;
+  }
+  .minigame {
+    margin: 5px;
+  }
+  .minigame__digit {
+    padding: 5px 10px;
+  }
+  .minigame__question {
+    padding: 5px 15px;
+  }
+  .minigame-desc {
+    display: flex;
+    padding: 10px;
+    max-width: 150px;
   }
 }/*# sourceMappingURL=style.css.map */

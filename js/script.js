@@ -11,6 +11,7 @@ const storeBBtn = document.getElementById("door-b-btn");
 const options = document.getElementsByClassName("menu__option");
 const gmanBtn = document.getElementById("gman-btn");
 const timer = document.getElementById("timer-display");
+const minigameBtn = document.getElementById("minigame-btn");
 
 class UtilsClass {
 	randInt(max) {
@@ -33,6 +34,7 @@ class RoomClass {
 	}
 	look() {
 		lookBtn.classList.toggle("pc");
+		minigameBtn.classList.toggle("active");
 		if (!this.isLookingAtPc) {
 			background.innerHTML =
 				'<video class="look-transition video pos-a" src="./videos/door_to_pc.mp4" autoplay muted nofullscreen></video>';
@@ -142,9 +144,15 @@ class MapClass {
 			map: {
 				timeout: { options: ["wing_a"], positions: 4 },
 				void: { options: ["wing_a", "wing_b"], positions: 1 },
-				wing_a: { options: ["store_a", "center"], positions: 4 },
+				wing_a: {
+					options: ["store_a", "store_a", "store_a", "center"],
+					positions: 4,
+				},
 				center: { options: ["wing_a", "wing_b"], positions: 2 },
-				wing_b: { options: ["store_b", "center"], positions: 4 },
+				wing_b: {
+					options: ["store_b", "store_b", "store_b", "center"],
+					positions: 4,
+				},
 				store_a: { options: ["office"], positions: 3 },
 				store_b: { options: ["office"], positions: 2 },
 			},
@@ -320,13 +328,13 @@ class MapClass {
 		this.enemies.forEach((enemy) => {
 			enemy.level = enemyLevels[i];
 			if (enemyLevels[i] == undefined || enemyLevels[i] == 0) {
-				console.log("ffs");
-				return;
+				console.log(`${enemy.name} isn't activated.`);
+			} else {
+				const intervalTime = enemy.level * 5000;
+				enemy.interval = setInterval(() => {
+					this.update(enemy);
+				}, intervalTime);
 			}
-			const intervalTime = enemy.level * 5000;
-			enemy.interval = setInterval(() => {
-				this.update(enemy);
-			}, intervalTime);
 			i++;
 		});
 	}
@@ -469,16 +477,131 @@ class GameClass {
 	}
 }
 
+class MinigameClass {
+	questions = [];
+	mainEl = document.getElementById("minigame");
+	nOfQuestions = 8;
+	nOfAnswers = {
+		correct: 0,
+		false: 0,
+	};
+	screen = document.getElementById("minigame-screen");
+	toggleScreen() {
+		Minigame.screen.classList.toggle("active");
+		lookBtn.classList.toggle("active");
+		screenBtn.classList.toggle("active");
+	}
+	generateQuestion() {
+		const a = Utils.randInt(9) + 1;
+		const b = Utils.randInt(9) + 1;
+		const isAdding = Utils.randInt(2);
+		let res = a;
+		let oper;
+		if (isAdding) {
+			res += b;
+			oper = "+";
+		} else {
+			res -= b;
+			oper = "-";
+		}
+
+		if (res < 0) {
+			res *= -1;
+		} else if (res > 9) {
+			res -= 10;
+		}
+		return [a, b, oper, res];
+	}
+	reset() {
+		this.mainEl.innerHTML = "";
+		this.questions = [];
+		this.nOfAnswers.correct = 0;
+		this.nOfAnswers.false = 0;
+		this.generate(this.nOfQuestions);
+	}
+	finish() {
+		//all are correct - give some boost
+		if (this.nOfAnswers.correct == this.questions.length) {
+			Room.energy += 50;
+		}
+		this.reset();
+	}
+	checkEq(answer, index) {
+		const question = Minigame.questions[index];
+		if (answer == question[3]) {
+			Minigame.nOfAnswers.correct++;
+			return true;
+		} else {
+			Minigame.nOfAnswers.false++;
+			return false;
+		}
+	}
+	checkIfFinished() {
+		if (
+			this.nOfAnswers.correct + this.nOfAnswers.false ==
+			this.questions.length
+		) {
+			this.finish();
+		}
+	}
+	disableRow(rowN) {
+		const digits = this.mainEl.querySelectorAll(`[data-row~="${rowN}"]`);
+		digits.forEach((digit) => {
+			digit.removeEventListener("click", this.check);
+		});
+	}
+	check(e) {
+		const index = e.target.dataset.row;
+		const isTrue = Minigame.checkEq(e.target.textContent, index);
+		Minigame.disableRow(index);
+		Minigame.checkIfFinished();
+		if (isTrue) {
+			e.target.classList.add("minigame__digit--correct");
+		} else {
+			e.target.classList.add("minigame__digit--false");
+		}
+	}
+	generate(n) {
+		for (let i = 0; i < n; i++) {
+			const row = document.createElement("div");
+			row.classList.add("minigame__row");
+			row.id = `minigame-row${i + 1}`;
+
+			const questionRaw = this.generateQuestion();
+			this.questions.push(questionRaw);
+			const a = questionRaw[0];
+			const b = questionRaw[1];
+			const oper = questionRaw[2];
+
+			for (let j = 0; j < 10; j++) {
+				const digit = document.createElement("div");
+				digit.classList.add("minigame__digit");
+				digit.textContent = j;
+				digit.dataset.row = i;
+				row.append(digit);
+				digit.addEventListener("click", Minigame.check);
+			}
+
+			const questionEl = document.createElement("div");
+			questionEl.classList.add("minigame__question");
+			questionEl.textContent = `${a}${oper}${b}`;
+			row.append(questionEl);
+			this.mainEl.append(row);
+		}
+		this.nOfQuestions = n;
+	}
+}
+
 function start(e) {
 	document.getElementById("game").classList.add("active");
 	document.getElementById("menu").classList.remove("active");
 	Room.start();
 	switch (e.target.id) {
 		case "day1":
-			Map.setUp([3, 2, 3]);
+			Map.setUp([0, 3, 2]);
 			break;
 		case "day2":
-			Map.setUp([3, 1, 2]);
+			Map.setUp([3, 2, 1]);
 			break;
 		case "day3":
 			Map.setUp([1, 1, 1]);
@@ -490,6 +613,7 @@ const Utils = new UtilsClass();
 const Room = new RoomClass();
 const Map = new MapClass();
 const Game = new GameClass();
+const Minigame = new MinigameClass();
 
 for (const btn of camBtns) {
 	btn.addEventListener("click", (e) => {
@@ -512,7 +636,6 @@ flashBtn.addEventListener("click", () => {
 	Map.backUp(Map.enemies[1]);
 	Map.flash();
 });
-// flashBtn.addEventListener("pointerup", Map.removeFlash);
 storeABtn.addEventListener("click", () => {
 	Map.doorA ^= 1;
 	Map.showRoom(Map.cam);
@@ -521,6 +644,8 @@ storeBBtn.addEventListener("click", () => {
 	Map.doorB ^= 1;
 	Map.showRoom(Map.cam);
 });
-
 gmanBtn.addEventListener("click", Room.gman);
+minigameBtn.addEventListener("pointerenter", Minigame.toggleScreen);
+
+Minigame.generate(8);
 Game.load();
